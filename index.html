@@ -371,6 +371,155 @@ main{position:relative;z-index:2;padding-top:var(--nav-h)}
 .card .meta{font-size:11px}
 .card .meta .idx{font-size:13px}
 
+/* ---------- daily puzzle ---------- */
+.pz-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.pz-timer{font-family:var(--f-mono);border:1px solid var(--line);padding:12px 18px;background:rgba(3,8,14,.8);position:relative}
+.pz-timer::before{content:"";position:absolute;left:0;top:0;width:3px;height:100%;background:var(--green);box-shadow:var(--glow-g)}
+.pz-timer span{display:block;font-size:11px;color:var(--muted);letter-spacing:.16em}
+.pz-timer b{font-family:var(--f-display);font-size:26px;color:var(--green);text-shadow:var(--glow-g);letter-spacing:.06em}
+.pz-tabs{display:flex;gap:10px;margin-bottom:22px;flex-wrap:wrap}
+.pz-tab{
+  display:flex;align-items:center;gap:10px;padding:12px 20px;border:1px solid var(--line);background:rgba(3,8,14,.7);
+  font-family:var(--f-mono);font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);cursor:pointer;transition:all .25s;
+}
+.pz-tab .n{color:var(--green)}
+.pz-tab:hover{color:var(--text);border-color:var(--blue)}
+.pz-tab.on{color:var(--text);border-color:var(--green);box-shadow:inset 0 -2px 0 var(--green),0 0 18px rgba(0,255,157,.18)}
+.pz-check{width:10px;height:10px;border-radius:50%;border:1px solid var(--muted);transition:all .3s}
+.pz-check.done{background:var(--green);border-color:var(--green);box-shadow:var(--glow-g)}
+.pz-check.fail{background:#ff5f7e;border-color:#ff5f7e}
+.pz-panel{display:none}
+.pz-panel.on{display:block;animation:cardIn .5s var(--ease) both}
+.pz-layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}
+.pz-game{position:relative;overflow:hidden}
+.pz-side{display:grid;gap:20px}
+.pz-box{padding:18px 20px}
+.pz-box h4{font-family:var(--f-mono);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin:0 0 10px}
+.pz-box p,.pz-box li{color:#a9c3d6;font-size:15px;margin:0 0 8px}
+.pz-box ul{margin:0;padding-left:18px}
+.pz-box kbd{font-size:11px}
+.pip-demo{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:-1px;margin-right:4px}
+.mode-tag{white-space:nowrap;font-family:var(--f-mono);font-size:11px;letter-spacing:.12em;padding:2px 8px;border:1px solid var(--line);color:var(--blue)}
+.mode-tag.practice{color:#ffc247;border-color:rgba(255,194,71,.4)}
+
+/* breach */
+.br-board{display:grid;gap:8px;padding:22px 22px 18px;justify-content:center}
+.br-row{display:grid;grid-template-columns:repeat(4,52px) 40px;gap:8px;align-items:center;opacity:.35;transition:opacity .3s}
+.br-row.cur,.br-row.used{opacity:1}
+.br-row.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.br-slot{
+  width:52px;height:52px;display:grid;place-items:center;border:1px solid var(--line);background:rgba(3,8,14,.85);
+  font-family:var(--f-display);font-size:24px;font-weight:700;color:var(--g,var(--text));text-shadow:0 0 12px var(--g,transparent);
+  clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);transition:border-color .2s,background .2s;
+}
+.br-row.cur .br-slot{border-color:rgba(0,255,157,.4)}
+.br-row.cur .br-slot.next{background:rgba(0,255,157,.07);box-shadow:inset 0 -3px 0 var(--green)}
+.br-slot.pop{animation:pop .18s}
+@keyframes pop{50%{transform:scale(1.14)}}
+.br-slot.flip{animation:flipIn .5s var(--ease) both}
+@keyframes flipIn{0%{transform:rotateX(0)}50%{transform:rotateX(90deg);background:rgba(0,255,157,.25)}100%{transform:rotateX(0)}}
+.br-pips{display:grid;grid-template-columns:repeat(2,12px);gap:5px;justify-content:center}
+.pip{width:12px;height:12px;border-radius:50%;border:1px solid rgba(124,151,171,.35);transition:background .3s,box-shadow .3s,border-color .3s}
+.pip.x{background:var(--green);border-color:var(--green);box-shadow:0 0 8px var(--green)}
+.pip.p{background:var(--blue);border-color:var(--blue);box-shadow:0 0 8px var(--blue)}
+.br-keys{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;padding:0 22px 10px;max-width:470px;margin:0 auto}
+.br-ctl{display:grid;grid-template-columns:1fr 2fr;gap:8px;padding:0 22px 22px;max-width:470px;margin:0 auto}
+.br-key{
+  position:relative;height:54px;border:1px solid var(--line);background:rgba(7,22,36,.85);cursor:pointer;
+  font-family:var(--f-display);font-size:22px;font-weight:700;color:var(--g,var(--text));text-shadow:0 0 10px var(--g,transparent);
+  transition:transform .15s,border-color .2s,box-shadow .2s,opacity .3s;
+}
+.br-key small{position:absolute;top:4px;left:6px;font-family:var(--f-mono);font-size:10px;color:var(--muted);text-shadow:none;font-weight:400}
+.br-key:hover{transform:translateY(-2px);border-color:var(--g,var(--blue));box-shadow:0 0 16px color-mix(in srgb,var(--g,#1fa6ff) 45%,transparent)}
+.br-key:active{transform:scale(.94)}
+.br-key.dead{opacity:.28}
+.br-key.ctl{font-family:var(--f-mono);font-size:13px;letter-spacing:.12em;color:var(--blue);text-shadow:none}
+.br-key.go{color:var(--green);border-color:rgba(0,255,157,.4)}
+.pz-msg{padding:0 22px 22px;text-align:center;font-family:var(--f-mono);font-size:14px;color:var(--muted)}
+.pz-msg:empty{display:none}
+.pz-msg .ok{color:var(--green);font-size:16px;text-shadow:var(--glow-g);margin:0 0 6px}
+.pz-msg .bad{color:#ff5f7e;font-size:16px;margin:0 0 6px}
+.pz-msg .code{display:inline-flex;gap:4px;vertical-align:middle;margin-left:6px}
+.pz-msg .code span{font-family:var(--f-display);font-weight:700;font-size:20px;color:var(--g);text-shadow:0 0 10px var(--g)}
+.pz-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.pz-btns .btn{padding:10px 16px;font-size:12px}
+.pz-banner{position:absolute;inset:0;z-index:5;display:grid;place-items:center;background:rgba(1,4,8,.84);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s;pointer-events:none}
+.pz-banner.show{opacity:1;visibility:visible}
+.pz-banner b{font-family:var(--f-display);font-weight:900;font-size:clamp(26px,5vw,46px);letter-spacing:.12em;text-align:center;padding:0 16px}
+.pz-banner b.ok{color:var(--green);text-shadow:var(--glow-g)}
+.pz-banner b.bad{color:#ff5f7e;text-shadow:0 0 18px rgba(255,95,126,.6)}
+.pz-banner.show b{animation:bannerIn .6s var(--ease) both}
+@keyframes bannerIn{0%{transform:scale(1.6);opacity:0;filter:blur(8px)}60%{transform:scale(.96);opacity:1;filter:none}100%{transform:none}}
+
+/* stats */
+.st-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}
+.st-grid b{display:block;font-family:var(--f-display);font-size:24px;color:var(--text)}
+.st-grid span{font-family:var(--f-mono);font-size:10px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.dist{margin-top:16px;display:grid;gap:5px}
+.dist div{display:grid;grid-template-columns:14px 1fr;gap:8px;align-items:center;font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.dist i{display:block;height:17px;min-width:22px;background:rgba(31,166,255,.22);font-style:normal;font-size:11px;line-height:17px;text-align:right;padding-right:6px;color:var(--text);transition:width .8s var(--ease)}
+.dist i.today{background:var(--green);color:#001a10;box-shadow:var(--glow-g)}
+
+/* circuit */
+.ci-wrap{padding:26px 16px 18px;display:grid;place-items:center}
+.ci-grid{--cs:clamp(54px,13vw,74px);display:grid;grid-template-columns:repeat(5,var(--cs))}
+.ci-cell{position:relative;width:var(--cs);height:var(--cs);display:grid;place-items:center}
+.ci-wire{position:absolute;z-index:1;background:rgba(31,166,255,.14);transition:background .3s,box-shadow .3s}
+.ci-wire.r{left:50%;width:100%;top:calc(50% - 2px);height:4px}
+.ci-wire.d{top:50%;height:100%;left:calc(50% - 2px);width:4px}
+.ci-wire.lit{background:var(--green);box-shadow:0 0 10px var(--green)}
+.ci-node{
+  position:relative;z-index:2;width:62%;height:62%;border-radius:50%;cursor:pointer;display:grid;place-items:center;padding:0;
+  border:2px solid rgba(31,166,255,.35);background:radial-gradient(circle at 35% 30%,#0c2235,#040b12);transition:transform .2s,border-color .25s,box-shadow .25s,background .25s;
+}
+.ci-node::after{content:"";width:30%;height:30%;border-radius:50%;background:#1b2b3a;transition:background .25s,box-shadow .25s}
+.ci-node.on{border-color:var(--green);background:radial-gradient(circle at 35% 30%,#0b4d36,#03150e);box-shadow:0 0 18px rgba(0,255,157,.5),inset 0 0 12px rgba(0,255,157,.3)}
+.ci-node.on::after{background:var(--green);box-shadow:0 0 12px var(--green)}
+.ci-node:hover{transform:scale(1.1);border-color:var(--blue)}
+.ci-node.zap{animation:zap .35s var(--ease)}
+@keyframes zap{40%{transform:scale(.8)}100%{transform:none}}
+.ci-node.hint{outline:2px solid #ffc247;outline-offset:5px;animation:hintPulse 1s ease-in-out infinite}
+@keyframes hintPulse{50%{outline-offset:10px;outline-color:rgba(255,194,71,.2)}}
+.ci-grid.won .ci-node{animation:wave .7s var(--ease) both;animation-delay:calc(var(--d) * 70ms)}
+@keyframes wave{40%{transform:scale(1.3);box-shadow:0 0 30px var(--green)}}
+.ci-bar{display:flex;align-items:center;gap:12px;padding:0 26px 16px;font-family:var(--f-mono);font-size:13px;color:var(--green)}
+.ci-meter{flex:1;height:6px;background:rgba(31,166,255,.12);overflow:hidden}
+.ci-meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--green));box-shadow:var(--glow-g);transition:width .35s var(--ease)}
+.ci-actions{display:flex;gap:10px;justify-content:center;padding:0 22px 22px;flex-wrap:wrap}
+.ci-actions .btn{padding:10px 16px;font-size:12px}
+.ci-actions .btn:disabled{opacity:.35;pointer-events:none}
+
+/* home teaser */
+.daily{
+  position:relative;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-top:28px;padding:22px 26px;
+  border:1px solid var(--line-2);text-decoration:none;overflow:hidden;
+  background:linear-gradient(100deg,rgba(0,255,157,.09),rgba(31,166,255,.06) 55%,transparent),rgba(3,8,14,.82);
+  transition:transform .35s var(--ease),border-color .35s,box-shadow .35s;
+}
+.daily::after{content:"";position:absolute;top:0;bottom:0;width:30%;left:-40%;background:linear-gradient(100deg,transparent,rgba(0,255,157,.12),transparent);transform:skewX(-20deg);transition:left .8s var(--ease)}
+.daily:hover{transform:translateY(-3px);border-color:var(--green);box-shadow:0 14px 40px rgba(0,0,0,.45),var(--glow-g)}
+.daily:hover::after{left:120%}
+.daily b{display:block;font-family:var(--f-display);font-size:clamp(18px,2.4vw,24px);margin:6px 0 4px;letter-spacing:.03em}
+.daily-st{font-family:var(--f-mono);font-size:13px;color:var(--muted)}
+.daily-r{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.daily-glyphs{display:flex;gap:6px}
+.daily-glyphs span{width:38px;height:38px;display:grid;place-items:center;border:1px solid var(--line);background:rgba(3,8,14,.9);font-family:var(--f-display);font-weight:700;font-size:18px;color:var(--g);text-shadow:0 0 10px var(--g);transition:color .2s}
+.daily:hover .btn{color:#001a10;box-shadow:0 0 26px rgba(0,255,157,.5)}
+.daily:hover .btn::before{transform:none}
+
+/* toast + easter egg */
+#toast{
+  position:fixed;left:50%;top:calc(var(--nav-h) + 14px);z-index:170;transform:translate(-50%,-16px);opacity:0;visibility:hidden;
+  font-family:var(--f-mono);font-size:13px;color:var(--green);background:rgba(2,10,8,.95);border:1px solid var(--green);padding:10px 16px;
+  box-shadow:0 0 30px rgba(0,255,157,.25);transition:all .3s var(--ease);max-width:calc(100vw - 32px);text-align:center;
+}
+#toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+body.konami #rain{opacity:.75;animation:hue 1.6s linear infinite}
+body.konami .grid-floor{animation-duration:.5s}
+body.konami .hero h1 .l2{animation-duration:1s}
+@keyframes hue{to{filter:hue-rotate(360deg)}}
+
 /* ---------- lightbox ---------- */
 #lightbox{
   position:fixed;inset:0;z-index:150;display:flex;align-items:center;justify-content:center;padding:clamp(16px,4vw,60px);
@@ -486,6 +635,7 @@ kbd{font-family:var(--f-mono);border:1px solid var(--line);padding:1px 6px;color
   .about-grid{grid-template-columns:1fr}
   .archive{grid-template-columns:1fr 1fr}
   .nav-status .clock{display:none}
+  .pz-layout{grid-template-columns:1fr}
 }
 @media (max-width:680px){
   :root{--nav-h:60px}
@@ -500,6 +650,16 @@ kbd{font-family:var(--f-mono);border:1px solid var(--line);padding:1px 6px;color
   .holo{max-width:240px}
   .holo .label{display:none}
   #cursorGlow{display:none}
+  .nav-link{padding:8px 7px;font-size:11px;letter-spacing:.04em}
+  .br-board{padding:16px 12px 14px}
+  .br-row{grid-template-columns:repeat(4,46px) 34px;gap:7px}
+  .br-slot{width:46px;height:46px;font-size:21px}
+  .br-keys,.br-ctl{padding-left:12px;padding-right:12px;gap:6px}
+  .br-key{height:50px}
+  .daily{padding:18px}
+  .pz-game .panel-head{font-size:11px}
+  .pz-game .panel-head .dots{display:none}
+  .pz-game .panel-head > span{white-space:nowrap}
 }
 @media (max-width:380px){.term-btn{display:none}}
 @media (prefers-reduced-motion:reduce){
@@ -536,6 +696,7 @@ kbd{font-family:var(--f-mono);border:1px solid var(--line);padding:1px 6px;color
       <li><a class="nav-link" href="#home" data-go="home"><span class="n">01</span><span data-scramble>Home</span></a></li>
       <li><a class="nav-link" href="#projects" data-go="projects"><span class="n">02</span><span data-scramble>Projects</span></a></li>
       <li><a class="nav-link" href="#about" data-go="about"><span class="n">03</span><span data-scramble>About</span></a></li>
+      <li><a class="nav-link" href="#puzzle" data-go="puzzle"><span class="n">04</span><span data-scramble>Puzzle</span></a></li>
     </ul>
   </nav>
   <div class="nav-status">
@@ -574,6 +735,18 @@ kbd{font-family:var(--f-mono);border:1px solid var(--line);padding:1px 6px;color
         <div class="stat"><div class="num"><span data-count="21">0</span></div><div class="lbl">Creatures coded</div></div>
         <div class="stat"><div class="num"><span data-count="15">0</span><span class="u">+</span></div><div class="lbl">Projects built</div></div>
       </div>
+
+      <a class="daily rv" href="#puzzle" data-go="puzzle">
+        <div>
+          <span class="eyebrow">// daily challenge #<span class="pzNum">1</span></span>
+          <b>Can you breach today's firewall?</b>
+          <span class="daily-st" id="dailyStatus">2 new puzzles are waiting</span>
+        </div>
+        <div class="daily-r">
+          <div class="daily-glyphs" id="dailyGlyphs" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+          <span class="btn">Play now <span class="arr">→</span></span>
+        </div>
+      </a>
 
       <div class="mini-head rv">
         <h2>FEATURED_BUILDS</h2>
@@ -1011,6 +1184,78 @@ kbd{font-family:var(--f-mono);border:1px solid var(--line);padding:1px 6px;color
       </div>
     </div>
   </section>
+  <!-- ================= PUZZLE ================= -->
+  <section class="page" id="puzzle" aria-label="Daily puzzle">
+    <div class="wrap">
+      <div class="pz-head">
+        <div>
+          <div class="eyebrow">// daily challenge #<span class="pzNum">1</span></div>
+          <h2 class="section-title"><span data-scramble>DAILY</span> <span class="accent">PUZZLE</span></h2>
+          <p class="lede">Two new puzzles every day, the same for everyone. Crack the code, power the grid and keep your streak alive.</p>
+        </div>
+        <div class="pz-timer"><span>NEXT PUZZLES IN</span><b id="pzCountdown">--:--:--</b></div>
+      </div>
+
+      <div class="pz-tabs" role="tablist" aria-label="Puzzles">
+        <button class="pz-tab on" role="tab" aria-selected="true" aria-controls="pz-breach" data-pz="breach"><span class="n">A</span>Breach<i class="pz-check" id="chkBreach"></i></button>
+        <button class="pz-tab" role="tab" aria-selected="false" aria-controls="pz-circuit" data-pz="circuit"><span class="n">B</span>Circuit<i class="pz-check" id="chkCircuit"></i></button>
+      </div>
+
+      <!-- Breach: code cracking -->
+      <div class="pz-panel on" id="pz-breach" role="tabpanel">
+        <div class="pz-layout">
+          <div class="panel pz-game">
+            <div class="panel-head"><span class="dots"><i></i><i></i><i></i></span><span>firewall.exe <span class="mode-tag" id="brMode">DAILY</span></span><span id="brTries">8 tries left</span></div>
+            <div class="br-board" id="brBoard"></div>
+            <div class="br-keys" id="brKeys"></div>
+            <div class="br-ctl"><button class="br-key ctl" data-k="del" aria-label="Delete">⌫ DEL</button><button class="br-key ctl go" data-k="enter">ENTER ⏎</button></div>
+            <div class="pz-msg" id="brMsg"></div>
+            <div class="pz-banner" aria-live="assertive"></div>
+          </div>
+          <aside class="pz-side">
+            <div class="panel pz-box">
+              <h4>// how to play</h4>
+              <p>Guess the secret 4-glyph access code in 8 tries. Glyphs can repeat.</p>
+              <ul>
+                <li><span class="pip-demo" style="background:var(--green)"></span>right glyph, right slot</li>
+                <li><span class="pip-demo" style="background:var(--blue)"></span>right glyph, wrong slot</li>
+                <li>Pips don't say <em>which</em> glyph they mean. That's the puzzle.</li>
+              </ul>
+              <p style="margin-top:10px">Keys: <kbd>1</kbd>–<kbd>6</kbd> type, <kbd>⌫</kbd> delete, <kbd>Enter</kbd> submit.</p>
+            </div>
+            <div class="panel pz-box"><h4>// your stats</h4><div id="brStats"></div></div>
+          </aside>
+        </div>
+      </div>
+
+      <!-- Circuit: lights-out grid -->
+      <div class="pz-panel" id="pz-circuit" role="tabpanel">
+        <div class="pz-layout">
+          <div class="panel pz-game">
+            <div class="panel-head"><span class="dots"><i></i><i></i><i></i></span><span>power_grid.sys <span class="mode-tag" id="ciMode">DAILY</span></span><span id="ciMoves">0 taps · par 0</span></div>
+            <div class="ci-wrap"><div class="ci-grid" id="ciGrid"></div></div>
+            <div class="ci-bar"><div class="ci-meter"><i id="ciMeter"></i></div><span id="ciPct">0%</span></div>
+            <div class="ci-actions">
+              <button class="btn blue" id="ciUndo">↶ Undo</button>
+              <button class="btn blue" id="ciReset">⟲ Reset</button>
+              <button class="btn" id="ciHint">⚡ Hint</button>
+            </div>
+            <div class="pz-msg" id="ciMsg"></div>
+            <div class="pz-banner" aria-live="assertive"></div>
+          </div>
+          <aside class="pz-side">
+            <div class="panel pz-box">
+              <h4>// how to play</h4>
+              <p>The power grid is down. Tap a node to flip it <em>and</em> its four neighbours on or off.</p>
+              <p>Light up all 25 nodes to bring the grid back online. Par is the fewest taps possible, worked out by a solver.</p>
+              <p>Stuck? A hint lights up a node from the best solution, but hints show in your result.</p>
+            </div>
+            <div class="panel pz-box"><h4>// your stats</h4><div id="ciStats"></div></div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer>
@@ -1019,6 +1264,8 @@ kbd{font-family:var(--f-mono);border:1px solid var(--line);padding:1px 6px;color
     <span>press <kbd>`</kbd> for terminal · <a href="https://github.com/Douglasisthebest1234" target="_blank" rel="noopener">GitHub ↗</a></span>
   </div>
 </footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
 
 <!-- lightbox -->
 <div id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot">
@@ -1067,7 +1314,7 @@ kbd{font-family:var(--f-mono);border:1px solid var(--line);padding:1px 6px;color
   $$('.nav-link').forEach(a => a.addEventListener('mouseenter', () => scramble($('[data-scramble]', a), 400)));
 
   /* ---------- routing ---------- */
-  const pages = ['home', 'projects', 'about'];
+  const pages = ['home', 'projects', 'about', 'puzzle'];
   let current = null;
   function show(name, opts = {}){
     if (!pages.includes(name)) name = 'home';
@@ -1280,6 +1527,354 @@ kbd{font-family:var(--f-mono);border:1px solid var(--line);padding:1px 6px;color
   const closeLb = () => { lb.classList.remove('open'); lastFocus?.focus(); };
   lb.addEventListener('click', closeLb);
 
+  /* ---------- daily puzzles ---------- */
+  // Progress and streaks are per-browser conveniences, so localStorage is fine here.
+  const LS = {
+    get(k, d){ try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } },
+    set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+  };
+  const toastEl = $('#toast'); let toastT;
+  function toast(msg){
+    toastEl.textContent = msg; toastEl.classList.add('show');
+    clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove('show'), 2400);
+  }
+  function copyText(t){
+    const fallback = () => {
+      const ta = document.createElement('textarea'); ta.value = t; ta.style.cssText = 'position:fixed;opacity:0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); toast('Result copied. Paste it anywhere!'); } catch { toast('Could not copy, sorry'); }
+      ta.remove();
+    };
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(() => toast('Result copied. Paste it anywhere!'), fallback);
+    else fallback();
+  }
+
+  const SHARE_URL = 'https://douglasisthebest1234.github.io/Portfolio/#puzzle';
+  const EPOCH = Date.UTC(2026, 11, 25); // puzzle #1
+  const dayNum = () => { const d = new Date(); return Math.max(1, Math.floor((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - EPOCH) / 864e5) + 1); };
+  let DAY = dayNum();
+  // mulberry32: tiny seeded PRNG so every visitor gets the same daily puzzle
+  function rng(seed){
+    let a = seed >>> 0;
+    return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  }
+  const streakOf = s => (s.last === DAY || s.last === DAY - 1) ? s.streak : 0;
+  function banner(panel, text, ok){
+    const b = $('.pz-banner', panel);
+    b.innerHTML = `<b class="${ok ? 'ok' : 'bad'}">${text}</b>`;
+    b.classList.add('show');
+    setTimeout(() => b.classList.remove('show'), 1700);
+  }
+
+  /* ----- A: Breach (code cracking) ----- */
+  const CODE_GLYPHS = [['Δ', '#1fa6ff'], ['Ω', '#00ff9d'], ['Σ', '#3df5ff'], ['Φ', '#a48bff'], ['Ψ', '#ffc247'], ['λ', '#ff5fa2']];
+  const B_LEN = 4, B_TRIES = 8;
+  const br = { code: [], st: null, cur: [], practice: false };
+  const brBoard = $('#brBoard'), brKeys = $('#brKeys'), brMsg = $('#brMsg');
+  brBoard.innerHTML = Array.from({ length: B_TRIES }, () =>
+    `<div class="br-row">${'<div class="br-slot"></div>'.repeat(B_LEN)}<div class="br-pips">${'<i class="pip"></i>'.repeat(4)}</div></div>`).join('');
+  brKeys.innerHTML = CODE_GLYPHS.map(([g, c], i) => `<button class="br-key" data-k="${i}" style="--g:${c}" aria-label="Glyph ${g}, key ${i + 1}"><small>${i + 1}</small>${g}</button>`).join('');
+  const brRows = $$('.br-row', brBoard);
+
+  function score(g, c){
+    let x = 0; const gc = Array(6).fill(0), cc = Array(6).fill(0);
+    g.forEach((v, i) => { if (v === c[i]) x++; gc[v]++; cc[c[i]]++; });
+    let m = 0; for (let i = 0; i < 6; i++) m += Math.min(gc[i], cc[i]);
+    return [x, m - x];
+  }
+  function brStart(practice){
+    br.practice = practice;
+    const r = practice ? Math.random : rng(DAY * 7919 + 17);
+    br.code = Array.from({ length: B_LEN }, () => (r() * 6) | 0);
+    const saved = LS.get('dz-breach', null);
+    br.st = !practice && saved && saved.day === DAY ? saved : { day: DAY, guesses: [], done: false, won: false };
+    br.cur = [];
+    $('#brMode').textContent = practice ? 'PRACTICE' : 'DAILY #' + DAY;
+    $('#brMode').classList.toggle('practice', practice);
+    brRender();
+  }
+  function brRender(animRow = -1){
+    const st = br.st, live = st.guesses.length;
+    brRows.forEach((row, r) => {
+      const g = st.guesses[r], isCur = !st.done && r === live;
+      row.className = 'br-row' + (g ? ' used' : '') + (isCur ? ' cur' : '');
+      $$('.br-slot', row).forEach((slot, k) => {
+        const v = g ? g[k] : isCur ? br.cur[k] : undefined;
+        slot.textContent = v == null ? '' : CODE_GLYPHS[v][0];
+        slot.style.setProperty('--g', v == null ? 'var(--text)' : CODE_GLYPHS[v][1]);
+        slot.classList.toggle('next', isCur && k === br.cur.length);
+        slot.classList.remove('flip');
+        if (r === animRow) { void slot.offsetWidth; slot.style.animationDelay = (k * 90) + 'ms'; slot.classList.add('flip'); }
+      });
+      const [x, p] = g ? score(g, br.code) : [0, 0];
+      $$('.pip', row).forEach((pip, i) => {
+        pip.style.transitionDelay = r === animRow ? (B_LEN * 90 + 200 + i * 90) + 'ms' : '0ms';
+        pip.className = 'pip' + (!g ? '' : i < x ? ' x' : i < x + p ? ' p' : '');
+      });
+    });
+    // a guess with zero pips rules all of its glyphs out
+    const dead = new Set();
+    st.guesses.forEach(g => { const [x, p] = score(g, br.code); if (!x && !p) g.forEach(v => dead.add(v)); });
+    $$('.br-key[data-k]', brKeys).forEach(k => k.classList.toggle('dead', dead.has(+k.dataset.k)));
+    $('#brTries').textContent = st.done ? (st.won ? 'firewall breached' : 'locked out') : `${B_TRIES - live} ${B_TRIES - live === 1 ? 'try' : 'tries'} left`;
+    brMsg.innerHTML = st.done ? brResultHTML() : '';
+    if (!br.practice) $('#chkBreach').className = 'pz-check' + (st.done ? (st.won ? ' done' : ' fail') : '');
+    brStatsRender(); dailyStatus();
+  }
+  function brResultHTML(){
+    const st = br.st;
+    const code = `<span class="code">${br.code.map(v => `<span style="--g:${CODE_GLYPHS[v][1]}">${CODE_GLYPHS[v][0]}</span>`).join('')}</span>`;
+    const head = st.won ? `<p class="ok">ACCESS GRANTED in ${st.guesses.length}/${B_TRIES}</p>` : `<p class="bad">LOCKED OUT. The code was ${code}</p>`;
+    const btns = br.practice
+      ? `<button class="btn" data-act="br-practice">New practice code</button><button class="btn blue" data-act="br-daily">Back to daily</button>`
+      : `<button class="btn" data-act="br-share">Share result</button><button class="btn blue" data-act="br-practice">Practice round</button>`;
+    return head + `<div class="pz-btns">${btns}</div>`;
+  }
+  function brInput(k){
+    const st = br.st;
+    if (st.done) return;
+    if (k === 'del') br.cur.pop();
+    else if (k === 'enter') return brSubmit();
+    else if (br.cur.length < B_LEN) {
+      br.cur.push(k); brRender();
+      const slot = $$('.br-slot', brRows[st.guesses.length])[br.cur.length - 1];
+      slot.classList.remove('pop'); void slot.offsetWidth; slot.classList.add('pop');
+      return;
+    }
+    brRender();
+  }
+  function brSubmit(){
+    const st = br.st, row = brRows[st.guesses.length];
+    if (br.cur.length < B_LEN) { row.classList.remove('shake'); void row.offsetWidth; row.classList.add('shake'); toast('Enter all 4 glyphs first'); return; }
+    st.guesses.push(br.cur); br.cur = [];
+    const [x] = score(st.guesses[st.guesses.length - 1], br.code);
+    if (x === B_LEN) st.done = st.won = true;
+    else if (st.guesses.length === B_TRIES) st.done = true;
+    if (!br.practice) {
+      LS.set('dz-breach', st);
+      if (st.done) {
+        const s = LS.get('dz-breach-stats', { played: 0, wins: 0, streak: 0, max: 0, last: 0, dist: Array(B_TRIES).fill(0) });
+        s.played++;
+        if (st.won) { s.wins++; s.streak = s.last === DAY - 1 ? s.streak + 1 : 1; s.last = DAY; s.max = Math.max(s.max, s.streak); s.dist[st.guesses.length - 1]++; }
+        else s.streak = 0;
+        LS.set('dz-breach-stats', s);
+      }
+    }
+    brRender(st.guesses.length - 1);
+    if (st.done) setTimeout(() => banner($('#pz-breach'), st.won ? 'ACCESS GRANTED' : 'LOCKED OUT', st.won), B_LEN * 90 + 600);
+  }
+  function brStatsRender(){
+    const s = LS.get('dz-breach-stats', { played: 0, wins: 0, streak: 0, max: 0, last: 0, dist: Array(B_TRIES).fill(0) });
+    const top = Math.max(1, ...s.dist);
+    const today = !br.practice && br.st && br.st.won ? br.st.guesses.length - 1 : -1;
+    $('#brStats').innerHTML =
+      `<div class="st-grid"><div><b>${s.played}</b><span>Played</span></div><div><b>${s.played ? Math.round(s.wins / s.played * 100) : 0}</b><span>Win %</span></div><div><b>${streakOf(s)}</b><span>Streak</span></div><div><b>${s.max}</b><span>Best</span></div></div>` +
+      `<div class="dist">${s.dist.map((n, i) => `<div>${i + 1}<i class="${i === today ? 'today' : ''}" style="width:${Math.max(8, n / top * 100)}%">${n}</i></div>`).join('')}</div>`;
+  }
+  function brShare(){
+    const st = br.st;
+    const rows = st.guesses.map(g => { const [x, p] = score(g, br.code); return '🟩'.repeat(x) + '🟦'.repeat(p) + '⬛'.repeat(B_LEN - x - p); });
+    copyText(`DZ//BREACH #${DAY} ${st.won ? st.guesses.length : 'X'}/${B_TRIES}\n${rows.join('\n')}\n${SHARE_URL}`);
+  }
+  brKeys.addEventListener('click', e => { const k = e.target.closest('[data-k]'); if (k) brInput(+k.dataset.k); });
+  $('.br-ctl').addEventListener('click', e => { const k = e.target.closest('[data-k]'); if (k) brInput(k.dataset.k); });
+
+  /* ----- B: Circuit (lights-out grid) ----- */
+  const N = 5, CELLS = N * N;
+  const cg = { start: [], par: 0, st: null, practice: false };
+  const ciGrid = $('#ciGrid');
+  const NB = i => { const r = (i / N) | 0, c = i % N, a = [i]; if (r) a.push(i - N); if (r < N - 1) a.push(i + N); if (c) a.push(i - 1); if (c < N - 1) a.push(i + 1); return a; };
+  const press = (b, i) => NB(i).forEach(j => { b[j] ^= 1; });
+  // Solve "which nodes to tap" as a linear system over GF(2), then try every
+  // free-variable combination to find the shortest solution (that's par).
+  function solve(board){
+    const rows = Array.from({ length: CELLS }, (_, i) => ({ m: NB(i).reduce((m, j) => m | (1 << j), 0), b: board[i] ? 0 : 1 }));
+    const piv = []; let rank = 0;
+    for (let c = 0; c < CELLS; c++) {
+      let p = -1;
+      for (let r = rank; r < CELLS; r++) if (rows[r].m >> c & 1) { p = r; break; }
+      if (p < 0) continue;
+      [rows[rank], rows[p]] = [rows[p], rows[rank]];
+      for (let r = 0; r < CELLS; r++) if (r !== rank && (rows[r].m >> c & 1)) { rows[r].m ^= rows[rank].m; rows[r].b ^= rows[rank].b; }
+      piv.push(c); rank++;
+    }
+    for (let r = rank; r < CELLS; r++) if (rows[r].b) return null;
+    const isPiv = new Set(piv), free = [];
+    for (let c = 0; c < CELLS; c++) if (!isPiv.has(c)) free.push(c);
+    let best = null;
+    for (let mask = 0; mask < 1 << free.length; mask++) {
+      const x = Array(CELLS).fill(0);
+      free.forEach((f, k) => { x[f] = mask >> k & 1; });
+      for (let r = 0; r < rank; r++) { let v = rows[r].b; free.forEach(f => { if (rows[r].m >> f & 1) v ^= x[f]; }); x[piv[r]] = v; }
+      const sol = []; x.forEach((v, i) => { if (v) sol.push(i); });
+      if (!best || sol.length < best.length) best = sol;
+    }
+    return best;
+  }
+  function ciGen(r, k){
+    let b;
+    do {
+      b = Array(CELLS).fill(1);
+      const taps = new Set();
+      while (taps.size < k) taps.add((r() * CELLS) | 0);
+      taps.forEach(i => press(b, i));
+    } while (b.every(Boolean));
+    return b;
+  }
+  ciGrid.innerHTML = Array.from({ length: CELLS }, (_, i) => {
+    const r = (i / N) | 0, c = i % N;
+    return `<div class="ci-cell" style="--d:${r + c}">${c < N - 1 ? '<i class="ci-wire r"></i>' : ''}${r < N - 1 ? '<i class="ci-wire d"></i>' : ''}<button class="ci-node" data-i="${i}" aria-label="Node, row ${r + 1}, column ${c + 1}"></button></div>`;
+  }).join('');
+  const ciNodes = $$('.ci-node', ciGrid), ciCells = $$('.ci-cell', ciGrid);
+
+  function ciStart(practice){
+    cg.practice = practice;
+    // daily difficulty cycles through 5-8 scrambling taps; practice is random 4-8
+    cg.start = practice ? ciGen(Math.random, 4 + ((Math.random() * 5) | 0)) : ciGen(rng(DAY * 104729 + 3), 5 + (DAY % 4));
+    cg.par = solve(cg.start).length;
+    const saved = LS.get('dz-circuit', null);
+    cg.st = !practice && saved && saved.day === DAY ? saved : { day: DAY, board: cg.start.slice(), hist: [], done: false, hints: 0 };
+    $('#ciMode').textContent = practice ? 'PRACTICE' : 'DAILY #' + DAY;
+    $('#ciMode').classList.toggle('practice', practice);
+    ciGrid.classList.remove('won');
+    ciRender();
+  }
+  function ciRender(){
+    const { board, hist, done } = cg.st;
+    ciNodes.forEach((n, i) => { n.classList.toggle('on', !!board[i]); n.setAttribute('aria-pressed', board[i] ? 'true' : 'false'); });
+    ciCells.forEach((cell, i) => {
+      const r = $('.ci-wire.r', cell), d = $('.ci-wire.d', cell);
+      if (r) r.classList.toggle('lit', !!(board[i] && board[i + 1]));
+      if (d) d.classList.toggle('lit', !!(board[i] && board[i + N]));
+    });
+    const on = board.filter(Boolean).length;
+    $('#ciMeter').style.width = (on / CELLS * 100) + '%';
+    $('#ciPct').textContent = Math.round(on / CELLS * 100) + '%';
+    $('#ciMoves').textContent = `${hist.length} tap${hist.length === 1 ? '' : 's'} · par ${cg.par}`;
+    $('#ciUndo').disabled = done || !hist.length;
+    $('#ciReset').disabled = done || !hist.length;
+    $('#ciHint').disabled = done;
+    $('#ciMsg').innerHTML = done ? ciResultHTML() : '';
+    if (!cg.practice) $('#chkCircuit').classList.toggle('done', done);
+    ciStatsRender(); dailyStatus();
+  }
+  const ciStars = () => { const m = cg.st.hist.length; return m <= cg.par ? '★★★' : m <= cg.par + 4 ? '★★☆' : '★☆☆'; };
+  function ciResultHTML(){
+    const { hist, hints } = cg.st;
+    const btns = cg.practice
+      ? `<button class="btn" data-act="ci-practice">New practice grid</button><button class="btn blue" data-act="ci-daily">Back to daily</button>`
+      : `<button class="btn" data-act="ci-share">Share result</button><button class="btn blue" data-act="ci-practice">Practice grid</button>`;
+    return `<p class="ok">GRID ONLINE in ${hist.length} tap${hist.length === 1 ? '' : 's'} (par ${cg.par}) ${ciStars()}</p>` +
+      (hints ? `<span>${hints} hint${hints > 1 ? 's' : ''} used</span>` : hist.length <= cg.par ? '<span>Perfect solve!</span>' : '') +
+      `<div class="pz-btns">${btns}</div>`;
+  }
+  function ciTap(i){
+    const st = cg.st;
+    if (st.done) return;
+    press(st.board, i); st.hist.push(i);
+    $$('.ci-node.hint', ciGrid).forEach(n => n.classList.remove('hint'));
+    NB(i).forEach(j => { const n = ciNodes[j]; n.classList.remove('zap'); void n.offsetWidth; n.classList.add('zap'); });
+    if (st.board.every(Boolean)) {
+      st.done = true;
+      if (!cg.practice) {
+        const s = LS.get('dz-circuit-stats', { solved: 0, streak: 0, max: 0, last: 0, perfect: 0 });
+        s.solved++; s.streak = s.last === DAY - 1 ? s.streak + 1 : 1; s.last = DAY; s.max = Math.max(s.max, s.streak);
+        if (st.hist.length <= cg.par && !st.hints) s.perfect++;
+        LS.set('dz-circuit-stats', s);
+      }
+      setTimeout(() => { ciGrid.classList.add('won'); banner($('#pz-circuit'), 'GRID ONLINE', true); }, 250);
+    }
+    if (!cg.practice) LS.set('dz-circuit', st);
+    ciRender();
+  }
+  function ciStatsRender(){
+    const s = LS.get('dz-circuit-stats', { solved: 0, streak: 0, max: 0, last: 0, perfect: 0 });
+    $('#ciStats').innerHTML = `<div class="st-grid"><div><b>${s.solved}</b><span>Solved</span></div><div><b>${s.perfect}</b><span>Perfect</span></div><div><b>${streakOf(s)}</b><span>Streak</span></div><div><b>${s.max}</b><span>Best</span></div></div>`;
+  }
+  function ciShare(){
+    const start = Array.from({ length: N }, (_, r) => cg.start.slice(r * N, r * N + N).map(v => v ? '🟩' : '⬛').join('')).join('\n');
+    const h = cg.st.hints ? ` · ${cg.st.hints} hint${cg.st.hints > 1 ? 's' : ''}` : '';
+    copyText(`DZ//CIRCUIT #${DAY} ⚡ ${cg.st.hist.length} taps (par ${cg.par}) ${ciStars()}${h}\n${start}\n${SHARE_URL}`);
+  }
+  ciGrid.addEventListener('click', e => { const n = e.target.closest('.ci-node'); if (n) ciTap(+n.dataset.i); });
+  $('#ciUndo').addEventListener('click', () => {
+    const st = cg.st; if (st.done || !st.hist.length) return;
+    press(st.board, st.hist.pop()); if (!cg.practice) LS.set('dz-circuit', st); ciRender();
+  });
+  $('#ciReset').addEventListener('click', () => {
+    const st = cg.st; if (st.done) return;
+    st.board = cg.start.slice(); st.hist = []; if (!cg.practice) LS.set('dz-circuit', st); ciRender();
+  });
+  $('#ciHint').addEventListener('click', () => {
+    const st = cg.st; if (st.done) return;
+    const sol = solve(st.board);
+    $$('.ci-node.hint', ciGrid).forEach(n => n.classList.remove('hint'));
+    ciNodes[sol[(Math.random() * sol.length) | 0]].classList.add('hint');
+    st.hints++; if (!cg.practice) LS.set('dz-circuit', st);
+    toast(`Tap the glowing node. You're ${sol.length} tap${sol.length > 1 ? 's' : ''} from solved.`);
+  });
+
+  /* ----- shared puzzle UI ----- */
+  let pzTab = 'breach';
+  $$('.pz-tab').forEach(t => t.addEventListener('click', () => {
+    pzTab = t.dataset.pz;
+    $$('.pz-tab').forEach(x => { x.classList.toggle('on', x === t); x.setAttribute('aria-selected', x === t); });
+    $$('.pz-panel').forEach(p => p.classList.toggle('on', p.id === 'pz-' + pzTab));
+  }));
+  $('#puzzle').addEventListener('click', e => {
+    const b = e.target.closest('[data-act]'); if (!b) return;
+    ({ 'br-share': brShare, 'br-practice': () => brStart(true), 'br-daily': () => brStart(false),
+       'ci-share': ciShare, 'ci-practice': () => ciStart(true), 'ci-daily': () => ciStart(false) })[b.dataset.act]();
+  });
+  addEventListener('keydown', e => {
+    if (current !== 'puzzle' || pzTab !== 'breach' || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (document.activeElement === conIn || lb.classList.contains('open')) return;
+    if (/^[1-6]$/.test(e.key)) brInput(+e.key - 1);
+    else if (e.key === 'Backspace') { e.preventDefault(); brInput('del'); }
+    else if (e.key === 'Enter') {
+      // a focused glyph key would otherwise "click" itself again on Enter
+      if (e.target.closest('.br-key')) { e.preventDefault(); brInput('enter'); }
+      else if (!e.target.closest('button, a')) brInput('enter');
+    }
+  });
+  function dailyStatus(){
+    const b = LS.get('dz-breach', null), c = LS.get('dz-circuit', null);
+    const bTxt = b && b.day === DAY && b.done ? (b.won ? '✔ cracked' : '✖ locked out') : '○ waiting';
+    const cTxt = c && c.day === DAY && c.done ? '✔ online' : '○ waiting';
+    $('#dailyStatus').textContent = `Breach ${bTxt} · Circuit ${cTxt}`;
+    $$('.pzNum').forEach(n => { n.textContent = DAY; });
+  }
+  const pad = n => String(n).padStart(2, '0');
+  function tickPuzzleClock(){
+    const now = new Date(), next = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+    const s = Math.max(0, Math.floor((next - now) / 1000));
+    $('#pzCountdown').textContent = `${pad(s / 3600 | 0)}:${pad(s / 60 % 60 | 0)}:${pad(s % 60)}`;
+    if (dayNum() !== DAY) { DAY = dayNum(); brStart(false); ciStart(false); toast('New daily puzzles are live!'); }
+  }
+  // home teaser: glyphs keep "decrypting"
+  const dg = $$('#dailyGlyphs span');
+  function scrambleGlyphs(){
+    dg.forEach(s => { const [g, c] = CODE_GLYPHS[(Math.random() * 6) | 0]; s.textContent = g; s.style.setProperty('--g', c); });
+  }
+  scrambleGlyphs();
+  setInterval(() => { if (!reduced && !document.hidden && current === 'home') { const s = dg[(Math.random() * 4) | 0]; const [g, c] = CODE_GLYPHS[(Math.random() * 6) | 0]; s.textContent = g; s.style.setProperty('--g', c); } }, 260);
+  brStart(false); ciStart(false); tickPuzzleClock(); setInterval(tickPuzzleClock, 1000);
+
+  /* ---------- easter egg: ↑↑↓↓←→←→BA ---------- */
+  const KONAMI = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
+  let kIdx = 0, kTimer;
+  addEventListener('keydown', e => {
+    const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+    kIdx = k === KONAMI[kIdx] ? kIdx + 1 : (k === KONAMI[0] ? 1 : 0);
+    if (kIdx === KONAMI.length) {
+      kIdx = 0;
+      toast('CHEAT CODE ACCEPTED // overclock engaged');
+      document.body.classList.add('konami'); rainBoost = true;
+      clearTimeout(kTimer);
+      kTimer = setTimeout(() => { document.body.classList.remove('konami'); rainBoost = false; }, 9000);
+    }
+  });
+
   /* ---------- console ---------- */
   const con = $('#console'), conOut = $('#conOut'), conIn = $('#conIn');
   const hist = []; let hi = 0;
@@ -1297,13 +1892,15 @@ kbd{font-family:var(--f-mono);border:1px solid var(--line);padding:1px 6px;color
     help: () => print(
       '<span class="g">available commands</span>\n' +
       '  home | projects | about   go to a page\n' +
+      '  puzzle                    play today\'s daily puzzles\n' +
       '  ls                        list projects\n' +
       '  open &lt;name&gt;               launch a project, e.g. open lanternfall\n' +
       '  github                    open my GitHub\n' +
       '  whoami                    who is this?\n' +
       '  matrix                    toggle turbo rain\n' +
-      '  clear | exit'),
+      '  clear | exit\n\n  <span class="b">psst... this site knows a famous cheat code.</span>'),
     home: () => nav('home'), projects: () => nav('projects'), about: () => nav('about'),
+    puzzle: () => nav('puzzle'), daily: () => nav('puzzle'),
     ls: () => print(PROGS.map(p => '<span class="b">drwx</span>  ' + (p.key + '/').padEnd(16) + p.cat.padEnd(24) + (p.soon ? '<span class="b">[soon]</span>' : '<span class="g">[live]</span>')).join('\n')),
     open: arg => {
       const p = PROGS.find(p => p.key === arg);
